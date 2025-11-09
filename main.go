@@ -1,14 +1,17 @@
 package main
 
 import (
-	"fmt"
-	"strings"
+	"time"
+
+	"github.com/janneks/pokedexcli/internal/pokeapi"
 )
 
 func main() {
-	fmt.Println("Hello, World!")
-}
+	pokeClient := pokeapi.NewClient(5*time.Second, 5*time.Minute)
+	cfg := &config{
+		caughtPokemon: map[string]pokeapi.Pokemon{},
+		pokeapiClient: pokeClient,
+	}
 
-func cleanInput(text string) []string {
-	return strings.Fields(strings.ToLower(text))
+	startRepl(cfg)
 }
